@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Elemente HTML Esențiale</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        #quiz-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 500px;
+            max-width: 90%;
+        }
+        h1 { text-align: center; color: #333; font-size: 24px; }
+        .question { font-weight: bold; margin-bottom: 15px; color: #555; }
+        .options { list-style-type: none; padding: 0; }
+        .options li { margin-bottom: 10px; }
+        .options label {
+            display: block;
+            padding: 10px;
+            background-color: #eef2f5;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .options label:hover { background-color: #dbe2e8; }
+        input[type="radio"] { margin-right: 10px; }
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover { background-color: #218838; }
+        #result { text-align: center; font-size: 18px; font-weight: bold; margin-top: 20px; }
+    </style>
+</head>
+<body>
+
+<div id="quiz-container">
+    <h1>Quiz Elemente HTML</h1>
+    <form id="quizForm">
+        <div id="quiz-content">
+            <!-- Întrebările vor fi generate de JS -->
+        </div>
+        <button type="button" onclick="submitQuiz()">Trimite Răspunsurile</button>
+    </form>
+    <div id="result"></div>
+</div>
+
+<script>
+    const quizData = [
+        {
+            question: "1. Care este elementul rădăcină al unui document HTML?",
+            a: "<html>",
+            b: "<body>",
+            c: "<head>",
+            d: "<title>",
+            correct: "a"
+        },
+        {
+            question: "2. Ce tag se folosește pentru a insera o imagine?",
+            a: "<picture>",
+            b: "<img>",
+            c: "<image>",
+            d: "<src>",
+            correct: "b"
+        },
+        {
+            question: "3. Care este atributul corect pentru a specifica destinația unui link (<a>)?",
+            a: "src",
+            b: "link",
+            c: "href",
+            d: "target",
+            correct: "c"
+        },
+        {
+            question: "4. Ce tag definește un element de listă într-o listă ordonată (<ol>) sau neordonată (<ul>)?",
+            a: "<list>",
+            b: "<ul>",
+            c: "<ol>",
+            d: "<li>",
+            correct: "d"
+        },
+        {
+            question: "5. Ce atribut este esențial în tag-ul <form> pentru a defini unde se trimit datele?",
+            a: "method",
+            b: "action",
+            c: "input",
+            d: "submit",
+            correct: "b"
+        }
+    ];
+
+    const quizContent = document.getElementById('quiz-content');
+
+    // Funcție pentru a genera quiz-ul
+    function loadQuiz() {
+        let quizHTML = '';
+        quizData.forEach((q, index) => {
+            quizHTML += `
+                <div class="question">${q.question}</div>
+                <ul class="options">
+                    <li><label><input type="radio" name="q${index}" value="a"> ${q.a}</label></li>
+                    <li><label><input type="radio" name="q${index}" value="b"> ${q.b}</label></li>
+                    <li><label><input type="radio" name="q${index}" value="c"> ${q.c}</label></li>
+                    <li><label><input type="radio" name="q${index}" value="d"> ${q.d}</label></li>
+                </ul>
+            `;
+        });
+        quizContent.innerHTML = quizHTML;
+    }
+
+    // Funcție pentru a calcula rezultatul
+    function submitQuiz() {
+        let score = 0;
+        quizData.forEach((q, index) => {
+            const answer = document.querySelector(`input[name="q${index}"]:checked`);
+            if (answer && answer.value === q.correct) {
+                score++;
+            }
+        });
+        
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = `Ai răspuns corect la ${score} din ${quizData.length} întrebări.`;
+        
+        if(score === 5) resultDiv.style.color = "green";
+        else if(score >= 3) resultDiv.style.color = "orange";
+        else resultDiv.style.color = "red";
+    }
+
+    // Încarcă quiz-ul la pornire
+    loadQuiz();
+</script>
+
+</body>
+</html>
